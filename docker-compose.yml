@@ -1,0 +1,17 @@
+services:
+  timetable-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: timetable-sys
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    environment:
+      - FLASK_ENV=production
+    
+    volumes:
+      - timetable_data:/app/backend/data
+
+volumes:
+  timetable_data:
