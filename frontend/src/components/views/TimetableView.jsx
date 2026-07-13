@@ -70,8 +70,18 @@ const TimetableView = ({ timetable, onBack }) => {
       </div>
 
       {/* The Grid - Added print:shadow-none and print:overflow-visible */}
-      <div className="w-full overflow-x-auto border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] print:shadow-none print:border-2 print:border-black print:overflow-visible print:w-full">
-        <table className="w-full text-left border-collapse min-w-[800px] print:min-w-full">
+      <div className="w-full overflow-x-auto border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] print:shadow-none print:border-2 print:border-black print:overflow-visible print:w-full relative">
+        <div 
+          className="absolute inset-0 pointer-events-none opacity-[0.15] z-0"
+          style={{
+            backgroundImage: 'url(/logo.jpeg)',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+            backgroundSize: 'contain',
+            backgroundAttachment: 'local'
+          }}
+        />
+        <table className="w-full text-left border-collapse min-w-[800px] print:min-w-full relative z-10">
           <thead>
             <tr>
               <th className="border-b-2 border-r border-black p-3 bg-gray-50 w-32 print:bg-white print:border-b-2 print:border-black">
